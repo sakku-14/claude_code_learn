@@ -1,0 +1,121 @@
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:riverpod_annotation/riverpod_annotation.dart';
+
+import '../../views/splash/splash_screen.dart';
+import '../../views/main/main_shell.dart';
+import '../../views/tab1/tab1_screen.dart';
+import '../../views/tab2/tab2_screen.dart';
+import '../../views/tab3/tab3_screen.dart';
+import '../../views/tab4/tab4_screen.dart';
+import '../../views/post/post_screen.dart';
+
+part 'app_router.g.dart';
+
+@TypedGoRoute<SplashRoute>(path: '/splash')
+@immutable
+class SplashRoute extends GoRouteData with $SplashRoute {
+  const SplashRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) => const SplashScreen();
+}
+
+@TypedStatefulShellRoute<MainShellRoute>(
+  branches: [
+    TypedStatefulShellBranch<Tab1Branch>(
+      routes: [TypedGoRoute<Tab1Route>(path: '/tab1')],
+    ),
+    TypedStatefulShellBranch<Tab2Branch>(
+      routes: [TypedGoRoute<Tab2Route>(path: '/tab2')],
+    ),
+    TypedStatefulShellBranch<Tab3Branch>(
+      routes: [TypedGoRoute<Tab3Route>(path: '/tab3')],
+    ),
+    TypedStatefulShellBranch<Tab4Branch>(
+      routes: [TypedGoRoute<Tab4Route>(path: '/tab4')],
+    ),
+  ],
+)
+@immutable
+class MainShellRoute extends StatefulShellRouteData {
+  const MainShellRoute();
+
+  @override
+  Widget builder(
+    BuildContext context,
+    GoRouterState state,
+    StatefulNavigationShell navigationShell,
+  ) => MainShellView(navigationShell: navigationShell);
+}
+
+class Tab1Branch extends StatefulShellBranchData {
+  const Tab1Branch();
+}
+
+class Tab2Branch extends StatefulShellBranchData {
+  const Tab2Branch();
+}
+
+class Tab3Branch extends StatefulShellBranchData {
+  const Tab3Branch();
+}
+
+class Tab4Branch extends StatefulShellBranchData {
+  const Tab4Branch();
+}
+
+@immutable
+class Tab1Route extends GoRouteData with $Tab1Route {
+  const Tab1Route();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) => const Tab1Screen();
+}
+
+@immutable
+class Tab2Route extends GoRouteData with $Tab2Route {
+  const Tab2Route();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) => const Tab2Screen();
+}
+
+@immutable
+class Tab3Route extends GoRouteData with $Tab3Route {
+  const Tab3Route();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) => const Tab3Screen();
+}
+
+@immutable
+class Tab4Route extends GoRouteData with $Tab4Route {
+  const Tab4Route();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) => const Tab4Screen();
+}
+
+@TypedGoRoute<PostRoute>(path: '/posts/:id')
+@immutable
+class PostRoute extends GoRouteData with $PostRoute {
+  const PostRoute({required this.id});
+
+  final int id;
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) => PostScreen(id: id);
+}
+
+@Riverpod(keepAlive: true)
+GoRouter appRouter(Ref ref) {
+  return GoRouter(
+    initialLocation: '/splash',
+    routes: [
+      $splashRoute,
+      $mainShellRoute,
+      $postRoute,
+    ],
+  );
+}
