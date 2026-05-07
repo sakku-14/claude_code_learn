@@ -1,0 +1,17 @@
+import 'package:freezed_annotation/freezed_annotation.dart';
+
+import 'api_error_type.dart';
+
+part 'api_exception.freezed.dart';
+
+@freezed
+sealed class ApiException with _$ApiException implements Exception {
+  const factory ApiException.network() = NetworkApiException;
+  const factory ApiException.timeout() = TimeoutApiException;
+  const factory ApiException.server({
+    required int statusCode,
+    required ApiErrorType errorType,
+    String? message,
+  }) = ServerApiException;
+  const factory ApiException.unknown({Object? cause}) = UnknownApiException;
+}
