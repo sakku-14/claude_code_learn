@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(fvm flutter *)",
+      "Bash(fvm dart *)",
+      "Bash(git *)"
+    ]
+  }
+}
