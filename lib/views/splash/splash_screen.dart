@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import '../../controllers/auth_controller.dart';
 import '../../controllers/splash_controller.dart';
 import '../../core/router/app_router.dart';
+import '../../models/user.dart';
 
 class SplashScreen extends HookConsumerWidget {
   const SplashScreen({super.key});
@@ -10,7 +12,14 @@ class SplashScreen extends HookConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     ref.listen<AsyncValue<void>>(splashInitProvider, (prev, next) {
       next.whenOrNull(
-        data: (_) => const Tab1Route().go(context),
+        data: (_) {
+          final User? user = ref.read(authControllerProvider).value;
+          if (user != null) {
+            const Tab1Route().go(context);
+          } else {
+            const LoginRoute().go(context);
+          }
+        },
       );
     });
 

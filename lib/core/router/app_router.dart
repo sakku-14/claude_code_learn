@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
+import '../../views/auth/login_screen.dart';
+import '../../views/auth/signup_screen.dart';
 import '../../views/splash/splash_screen.dart';
 import '../../views/main/main_shell.dart';
 import '../../views/tab1/tab1_screen.dart';
@@ -97,6 +99,26 @@ class Tab4Route extends GoRouteData with $Tab4Route {
   Widget build(BuildContext context, GoRouterState state) => const Tab4Screen();
 }
 
+@TypedGoRoute<LoginRoute>(path: '/login')
+@immutable
+class LoginRoute extends GoRouteData with $LoginRoute {
+  const LoginRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) =>
+      const LoginScreen();
+}
+
+@TypedGoRoute<SignUpRoute>(path: '/signup')
+@immutable
+class SignUpRoute extends GoRouteData with $SignUpRoute {
+  const SignUpRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) =>
+      const SignUpScreen();
+}
+
 @TypedGoRoute<PostRoute>(path: '/posts/:id')
 @immutable
 class PostRoute extends GoRouteData with $PostRoute {
@@ -114,6 +136,8 @@ GoRouter appRouter(Ref ref) {
     initialLocation: '/splash',
     routes: [
       $splashRoute,
+      $loginRoute,
+      $signUpRoute,
       $mainShellRoute,
       $postRoute,
     ],

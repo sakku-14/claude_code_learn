@@ -6,7 +6,13 @@ part of 'app_router.dart';
 // GoRouterGenerator
 // **************************************************************************
 
-List<RouteBase> get $appRoutes => [$splashRoute, $mainShellRoute, $postRoute];
+List<RouteBase> get $appRoutes => [
+  $splashRoute,
+  $mainShellRoute,
+  $loginRoute,
+  $signUpRoute,
+  $postRoute,
+];
 
 RouteBase get $splashRoute =>
     GoRouteData.$route(path: '/splash', factory: $SplashRoute._fromState);
@@ -142,6 +148,52 @@ mixin $Tab4Route on GoRouteData {
   void replace(BuildContext context) => context.replace(location);
 }
 
+RouteBase get $loginRoute =>
+    GoRouteData.$route(path: '/login', factory: $LoginRoute._fromState);
+
+mixin $LoginRoute on GoRouteData {
+  static LoginRoute _fromState(GoRouterState state) => const LoginRoute();
+
+  @override
+  String get location => GoRouteData.$location('/login');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+RouteBase get $signUpRoute =>
+    GoRouteData.$route(path: '/signup', factory: $SignUpRoute._fromState);
+
+mixin $SignUpRoute on GoRouteData {
+  static SignUpRoute _fromState(GoRouterState state) => const SignUpRoute();
+
+  @override
+  String get location => GoRouteData.$location('/signup');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
 RouteBase get $postRoute =>
     GoRouteData.$route(path: '/posts/:id', factory: $PostRoute._fromState);
 
@@ -216,4 +268,4 @@ final class AppRouterProvider
   }
 }
 
-String _$appRouterHash() => r'c04385c5724ba3e020cfa73182f193fd86ed9a4f';
+String _$appRouterHash() => r'83349bbb363fc7a9c2179b1d1b892208663c05b7';

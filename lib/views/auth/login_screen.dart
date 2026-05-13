@@ -1,0 +1,91 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_hooks/flutter_hooks.dart';
+import 'package:hooks_riverpod/hooks_riverpod.dart';
+
+import '../../controllers/auth_controller.dart';
+import '../../core/router/app_router.dart';
+import '../../core/validators/auth_validators.dart';
+import '../../models/user.dart';
+import 'widgets/password_field.dart';
+
+class LoginScreen extends HookConsumerWidget {
+  const LoginScreen({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final formKey = useMemoized(() => GlobalKey<FormState>());
+    final emailController = useTextEditingController();
+    final passwordController = useTextEditingController();
+
+    final authAsync = ref.watch(authControllerProvider);
+
+    ref.listen<AsyncValue<User?>>(authControllerProvider, (prev, next) {
+      next.whenOrNull(
+        data: (user) {
+          if (user != null) const Tab1Route().go(context);
+        },
+        error: (e, _) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text(e.toString())),
+          );
+        },
+      );
+    });
+
+    return Scaffold(
+      appBar: AppBar(
+        backgroundColor: Theme.of(context).colorScheme.inversePrimary,
+        title: const Text('ログイン'),
+      ),
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.all(24),
+        child: Form(
+          key: formKey,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              const SizedBox(height: 16),
+              TextFormField(
+                controller: emailController,
+                keyboardType: TextInputType.emailAddress,
+                textInputAction: TextInputAction.next,
+                decoration: const InputDecoration(labelText: 'メールアドレス'),
+                validator: authValidators.email,
+              ),
+              const SizedBox(height: 16),
+              PasswordField(
+                controller: passwordController,
+                textInputAction: TextInputAction.done,
+                validator: authValidators.password,
+              ),
+              const SizedBox(height: 24),
+              FilledButton(
+                onPressed: authAsync.isLoading
+                    ? null
+                    : () {
+                        if (formKey.currentState!.validate()) {
+                          ref.read(authControllerProvider.notifier).login(
+                                emailController.text,
+                                passwordController.text,
+                              );
+                        }
+                      },
+                child: authAsync.isLoading
+                    ? const SizedBox(
+                        height: 20,
+                        width: 20,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      )
+                    : const Text('ログイン'),
+              ),
+              TextButton(
+                onPressed: () => const SignUpRoute().push(context),
+                child: const Text('新規登録はこちら'),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
