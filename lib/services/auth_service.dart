@@ -1,9 +1,9 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-import '../core/constants/app_constants.dart';
-import '../dto/requests/login_request.dart';
-import '../dto/requests/sign_up_request.dart';
-import '../models/user.dart';
+import 'package:claude_code_learn/core/constants/app_constants.dart';
+import 'package:claude_code_learn/dto/requests/login_request.dart';
+import 'package:claude_code_learn/dto/requests/sign_up_request.dart';
+import 'package:claude_code_learn/models/user.dart';
 
 part 'auth_service.g.dart';
 

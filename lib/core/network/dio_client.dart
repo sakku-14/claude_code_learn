@@ -1,9 +1,9 @@
 import 'package:dio/dio.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-import '../constants/app_constants.dart';
-import 'api_client.dart';
-import 'api_error_interceptor.dart';
+import 'package:claude_code_learn/core/constants/app_constants.dart';
+import 'package:claude_code_learn/core/network/api_client.dart';
+import 'package:claude_code_learn/core/network/api_error_interceptor.dart';
 
 part 'dio_client.g.dart';
 

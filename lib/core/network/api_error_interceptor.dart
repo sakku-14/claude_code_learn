@@ -1,7 +1,7 @@
 import 'package:dio/dio.dart';
 
-import 'api_error_type.dart';
-import 'api_exception.dart';
+import 'package:claude_code_learn/core/network/api_error_type.dart';
+import 'package:claude_code_learn/core/network/api_exception.dart';
 
 class ApiErrorInterceptor extends Interceptor {
   @override

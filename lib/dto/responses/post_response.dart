@@ -1,6 +1,6 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
-import '../../models/post.dart';
+import 'package:claude_code_learn/models/post.dart';
 
 part 'post_response.freezed.dart';
 part 'post_response.g.dart';

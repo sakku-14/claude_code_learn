@@ -130,3 +130,18 @@ final emailController = useTextEditingController();
 `class FooRoute extends GoRouteData with $FooRoute` — `with $RouteName` mixin is required.
 
 **Splash → auth/home transition:** `ref.listen` in `SplashScreen` reads auth state after splash init and calls `.go(context)` on the appropriate route.
+
+## Import style
+
+All imports within `lib/` must use `package:` style — no relative paths (`../`, `./`, or bare filenames).
+
+```dart
+// ✅ Correct
+import 'package:claude_code_learn/models/user.dart';
+
+// ❌ Wrong
+import '../models/user.dart';
+import 'user.dart';
+```
+
+Auto-generated files (`.freezed.dart`, `.g.dart`) use `part` directives and are exempt.

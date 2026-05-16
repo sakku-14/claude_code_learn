@@ -1,5 +1,5 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
-import '../core/constants/app_constants.dart';
+import 'package:claude_code_learn/core/constants/app_constants.dart';
 
 part 'splash_controller.g.dart';
 

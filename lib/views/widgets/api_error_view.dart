@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../../core/network/api_error_type.dart';
-import '../../core/network/api_exception.dart';
+import 'package:claude_code_learn/core/network/api_error_type.dart';
+import 'package:claude_code_learn/core/network/api_exception.dart';
 
 class ApiErrorView extends StatelessWidget {
   const ApiErrorView({required this.error, this.onRetry, super.key});

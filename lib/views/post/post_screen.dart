@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
-import '../../controllers/post_controller.dart';
-import '../widgets/api_error_view.dart';
+import 'package:claude_code_learn/controllers/post_controller.dart';
+import 'package:claude_code_learn/views/widgets/api_error_view.dart';
 
 class PostScreen extends HookConsumerWidget {
   const PostScreen({required this.id, super.key});

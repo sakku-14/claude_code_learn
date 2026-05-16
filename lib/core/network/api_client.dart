@@ -1,7 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:retrofit/retrofit.dart';
 
-import '../../dto/responses/post_response.dart';
+import 'package:claude_code_learn/dto/responses/post_response.dart';
 
 part 'api_client.g.dart';
 

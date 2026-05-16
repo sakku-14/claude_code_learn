@@ -2,15 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-import '../../views/auth/login_screen.dart';
-import '../../views/auth/signup_screen.dart';
-import '../../views/splash/splash_screen.dart';
-import '../../views/main/main_shell.dart';
-import '../../views/tab1/tab1_screen.dart';
-import '../../views/tab2/tab2_screen.dart';
-import '../../views/tab3/tab3_screen.dart';
-import '../../views/tab4/tab4_screen.dart';
-import '../../views/post/post_screen.dart';
+import 'package:claude_code_learn/views/auth/login_screen.dart';
+import 'package:claude_code_learn/views/auth/signup_screen.dart';
+import 'package:claude_code_learn/views/splash/splash_screen.dart';
+import 'package:claude_code_learn/views/main/main_shell.dart';
+import 'package:claude_code_learn/views/tab1/tab1_screen.dart';
+import 'package:claude_code_learn/views/tab2/tab2_screen.dart';
+import 'package:claude_code_learn/views/tab3/tab3_screen.dart';
+import 'package:claude_code_learn/views/tab4/tab4_screen.dart';
+import 'package:claude_code_learn/views/post/post_screen.dart';
 
 part 'app_router.g.dart';
 

@@ -1,11 +1,11 @@
 import 'package:dio/dio.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-import '../core/network/api_client.dart';
-import '../core/network/api_exception.dart';
-import '../core/network/dio_client.dart';
-import '../dto/responses/post_response.dart';
-import '../models/post.dart';
+import 'package:claude_code_learn/core/network/api_client.dart';
+import 'package:claude_code_learn/core/network/api_exception.dart';
+import 'package:claude_code_learn/core/network/dio_client.dart';
+import 'package:claude_code_learn/dto/responses/post_response.dart';
+import 'package:claude_code_learn/models/post.dart';
 
 part 'post_service.g.dart';
 

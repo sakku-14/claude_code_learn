@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import '../../controllers/auth_controller.dart';
-import '../../controllers/splash_controller.dart';
-import '../../core/router/app_router.dart';
-import '../../models/user.dart';
+import 'package:claude_code_learn/controllers/auth_controller.dart';
+import 'package:claude_code_learn/controllers/splash_controller.dart';
+import 'package:claude_code_learn/core/router/app_router.dart';
+import 'package:claude_code_learn/models/user.dart';
 
 class SplashScreen extends HookConsumerWidget {
   const SplashScreen({super.key});

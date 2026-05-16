@@ -1,6 +1,6 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
-import 'api_error_type.dart';
+import 'package:claude_code_learn/core/network/api_error_type.dart';
 
 part 'api_exception.freezed.dart';
 

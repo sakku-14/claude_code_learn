@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
-import '../../core/router/app_router.dart';
+import 'package:claude_code_learn/core/router/app_router.dart';
 
 class Tab1Screen extends HookConsumerWidget {
   const Tab1Screen({super.key});

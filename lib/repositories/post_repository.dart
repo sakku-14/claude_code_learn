@@ -1,7 +1,7 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-import '../models/post.dart';
-import '../services/post_service.dart';
+import 'package:claude_code_learn/models/post.dart';
+import 'package:claude_code_learn/services/post_service.dart';
 
 part 'post_repository.g.dart';
 
