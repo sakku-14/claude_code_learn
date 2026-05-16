@@ -1,7 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:retrofit/retrofit.dart';
 
-import '../../models/post.dart';
+import '../../dto/responses/post_response.dart';
 
 part 'api_client.g.dart';
 
@@ -10,5 +10,5 @@ abstract class ApiClient {
   factory ApiClient(Dio dio, {String baseUrl}) = _ApiClient;
 
   @GET('/posts/{id}')
-  Future<Post> getPost(@Path('id') int id);
+  Future<PostResponse> getPost(@Path('id') int id);
 }

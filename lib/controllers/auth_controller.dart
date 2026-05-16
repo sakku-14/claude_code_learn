@@ -1,6 +1,7 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-import '../models/auth_request.dart';
+import '../dto/requests/login_request.dart';
+import '../dto/requests/sign_up_request.dart';
 import '../models/user.dart';
 import '../repositories/auth_repository.dart';
 

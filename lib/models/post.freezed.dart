@@ -11,7 +11,6 @@ part of 'post.dart';
 
 // dart format off
 T _$identity<T>(T value) => value;
-
 /// @nodoc
 mixin _$Post {
 
@@ -22,8 +21,6 @@ mixin _$Post {
 @pragma('vm:prefer-inline')
 $PostCopyWith<Post> get copyWith => _$PostCopyWithImpl<Post>(this as Post, _$identity);
 
-  /// Serializes this Post to a JSON map.
-  Map<String, dynamic> toJson();
 
 
 @override
@@ -31,7 +28,7 @@ bool operator ==(Object other) {
   return identical(this, other) || (other.runtimeType == runtimeType&&other is Post&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.body, body) || other.body == body)&&const DeepCollectionEquality().equals(other.tags, tags)&&(identical(other.reactions, reactions) || other.reactions == reactions)&&(identical(other.views, views) || other.views == views)&&(identical(other.userId, userId) || other.userId == userId));
 }
 
-@JsonKey(includeFromJson: false, includeToJson: false)
+
 @override
 int get hashCode => Object.hash(runtimeType,id,title,body,const DeepCollectionEquality().hash(tags),reactions,views,userId);
 
@@ -221,11 +218,11 @@ return $default(_that.id,_that.title,_that.body,_that.tags,_that.reactions,_that
 }
 
 /// @nodoc
-@JsonSerializable()
+
 
 class _Post implements Post {
   const _Post({required this.id, required this.title, required this.body, required final  List<String> tags, required this.reactions, required this.views, required this.userId}): _tags = tags;
-  factory _Post.fromJson(Map<String, dynamic> json) => _$PostFromJson(json);
+  
 
 @override final  int id;
 @override final  String title;
@@ -247,17 +244,14 @@ class _Post implements Post {
 @pragma('vm:prefer-inline')
 _$PostCopyWith<_Post> get copyWith => __$PostCopyWithImpl<_Post>(this, _$identity);
 
-@override
-Map<String, dynamic> toJson() {
-  return _$PostToJson(this, );
-}
+
 
 @override
 bool operator ==(Object other) {
   return identical(this, other) || (other.runtimeType == runtimeType&&other is _Post&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.body, body) || other.body == body)&&const DeepCollectionEquality().equals(other._tags, _tags)&&(identical(other.reactions, reactions) || other.reactions == reactions)&&(identical(other.views, views) || other.views == views)&&(identical(other.userId, userId) || other.userId == userId));
 }
 
-@JsonKey(includeFromJson: false, includeToJson: false)
+
 @override
 int get hashCode => Object.hash(runtimeType,id,title,body,const DeepCollectionEquality().hash(_tags),reactions,views,userId);
 
@@ -316,7 +310,6 @@ $PostReactionsCopyWith<$Res> get reactions {
 }
 }
 
-
 /// @nodoc
 mixin _$PostReactions {
 
@@ -327,8 +320,6 @@ mixin _$PostReactions {
 @pragma('vm:prefer-inline')
 $PostReactionsCopyWith<PostReactions> get copyWith => _$PostReactionsCopyWithImpl<PostReactions>(this as PostReactions, _$identity);
 
-  /// Serializes this PostReactions to a JSON map.
-  Map<String, dynamic> toJson();
 
 
 @override
@@ -336,7 +327,7 @@ bool operator ==(Object other) {
   return identical(this, other) || (other.runtimeType == runtimeType&&other is PostReactions&&(identical(other.likes, likes) || other.likes == likes)&&(identical(other.dislikes, dislikes) || other.dislikes == dislikes));
 }
 
-@JsonKey(includeFromJson: false, includeToJson: false)
+
 @override
 int get hashCode => Object.hash(runtimeType,likes,dislikes);
 
@@ -512,11 +503,11 @@ return $default(_that.likes,_that.dislikes);case _:
 }
 
 /// @nodoc
-@JsonSerializable()
+
 
 class _PostReactions implements PostReactions {
   const _PostReactions({required this.likes, required this.dislikes});
-  factory _PostReactions.fromJson(Map<String, dynamic> json) => _$PostReactionsFromJson(json);
+  
 
 @override final  int likes;
 @override final  int dislikes;
@@ -527,17 +518,14 @@ class _PostReactions implements PostReactions {
 @pragma('vm:prefer-inline')
 _$PostReactionsCopyWith<_PostReactions> get copyWith => __$PostReactionsCopyWithImpl<_PostReactions>(this, _$identity);
 
-@override
-Map<String, dynamic> toJson() {
-  return _$PostReactionsToJson(this, );
-}
+
 
 @override
 bool operator ==(Object other) {
   return identical(this, other) || (other.runtimeType == runtimeType&&other is _PostReactions&&(identical(other.likes, likes) || other.likes == likes)&&(identical(other.dislikes, dislikes) || other.dislikes == dislikes));
 }
 
-@JsonKey(includeFromJson: false, includeToJson: false)
+
 @override
 int get hashCode => Object.hash(runtimeType,likes,dislikes);
 

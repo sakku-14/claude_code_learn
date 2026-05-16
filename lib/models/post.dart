@@ -1,7 +1,6 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'post.freezed.dart';
-part 'post.g.dart';
 
 @freezed
 abstract class Post with _$Post {
@@ -14,8 +13,6 @@ abstract class Post with _$Post {
     required int views,
     required int userId,
   }) = _Post;
-
-  factory Post.fromJson(Map<String, dynamic> json) => _$PostFromJson(json);
 }
 
 @freezed
@@ -24,7 +21,4 @@ abstract class PostReactions with _$PostReactions {
     required int likes,
     required int dislikes,
   }) = _PostReactions;
-
-  factory PostReactions.fromJson(Map<String, dynamic> json) =>
-      _$PostReactionsFromJson(json);
 }

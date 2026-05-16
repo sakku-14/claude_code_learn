@@ -4,6 +4,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import '../core/network/api_client.dart';
 import '../core/network/api_exception.dart';
 import '../core/network/dio_client.dart';
+import '../dto/responses/post_response.dart';
 import '../models/post.dart';
 
 part 'post_service.g.dart';
@@ -15,7 +16,8 @@ class PostService {
 
   Future<Post> fetchPost(int id) async {
     try {
-      return await _api.getPost(id);
+      final response = await _api.getPost(id);
+      return response.toDomain();
     } on DioException catch (e) {
       throw (e.error is ApiException)
           ? e.error as ApiException
