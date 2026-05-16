@@ -43,7 +43,11 @@ fvm flutter build web        # Web
 lib/
 ├── main.dart                    # ProviderScope + runApp
 ├── app.dart                     # MaterialApp.router (ConsumerWidget)
-├── models/                      # @freezed abstract class
+├── models/                      # Domain models only (@freezed, no fromJson)
+├── dto/
+│   ├── requests/                # API request bodies (1 file per class)
+│   ├── responses/               # API response shapes (fromJson + toDomain())
+│   └── shared/                  # Classes shared by both requests and responses
 ├── views/                       # HookConsumerWidget screens
 ├── controllers/                 # @riverpod AsyncNotifier / function providers
 ├── repositories/                # Data access layer wrapping Service
@@ -51,7 +55,8 @@ lib/
 └── core/
     ├── constants/               # AppConstants (splashDuration, mockApiDelay, etc.)
     ├── router/                  # @TypedGoRoute + @riverpod GoRouter
-    └── theme/                   # AppTheme.light()
+    ├── theme/                   # AppTheme.light()
+    └── validators/              # Pure validator functions (auth_validators.dart, etc.)
 ```
 
 **Layer boundaries:**
@@ -61,18 +66,67 @@ lib/
 | View | Controller state & public methods | Repository, Service |
 | Controller | Repository | Service, widgets |
 | Repository | Service, Model | View, Controller |
-| Service | Model (DTO) | View, Controller, Repository |
+| Service | Model, DTO | View, Controller, Repository |
 
 **Key packages:** `hooks_riverpod 3.x`, `riverpod_annotation 4.x`, `freezed 3.x`, `go_router 17.x + go_router_builder 4.x`, `dio 5.x`
 
-**Riverpod 3.x notes:**
+## Model vs DTO
+
+- `models/` — Domain models referenced by Controller State. No `fromJson` (JSON is the API's concern, not the domain's).
+- `dto/responses/` — API response shapes. Have `fromJson` and a `toDomain()` extension that converts to the domain model.
+- `dto/requests/` — API request bodies. Have `toJson` (via `fromJson` factory for Freezed codegen). 1 file per class.
+- `dto/shared/` — Classes referenced by both requests and responses.
+
+**Conversion rule:** DTOs must not leak past the Service layer. Service converts `ResponseDto → DomainModel` via `toDomain()` before returning to Repository.
+
+```dart
+// ✅ Service converts internally
+Future<Post> fetchPost(int id) async {
+  final response = await _api.getPost(id);  // PostResponse (DTO)
+  return response.toDomain();               // Post (domain model)
+}
+```
+
+## Riverpod 3.x notes
+
 - Function provider Ref: `Ref ref` (no generated ref type needed)
 - `AsyncValue.valueOrNull` removed → use `AsyncValue.value` (returns `T?`)
-- `@Riverpod(keepAlive: true)` for Repository / Service / Router singletons
-- `@riverpod` (lowercase) = autoDispose by default; use for Controllers
+- `@Riverpod(keepAlive: true)` — Repository / Service / Router / app-wide Controllers (e.g. AuthController)
+- `@riverpod` (lowercase) — screen-scoped Controllers (autoDispose by default)
+- Controller granularity: 1 controller per **state responsibility**, not per screen. Shared state (auth, user) lives in a keepAlive controller reused across screens.
 
-**Freezed 3.x:** `@freezed abstract class X with _$X` — `abstract` is required.
+## Auth pattern
 
-**GoRouter 17.x + go_router_builder 4.x:** `class FooRoute extends GoRouteData with $FooRoute` — `with $RouteName` mixin is required.
+- `AuthController` is `@Riverpod(keepAlive: true)` holding `AsyncValue<User?>`.
+- `AsyncData(null)` = not logged in (initial state). `AsyncData(User)` = logged in.
+- `SplashScreen` branches on auth state after splash init:
+  ```dart
+  ref.listen(splashInitProvider, (_, next) {
+    next.whenOrNull(data: (_) {
+      final user = ref.read(authControllerProvider).value;
+      user != null ? Tab1Route().go(context) : LoginRoute().go(context);
+    });
+  });
+  ```
+- Auth screens (`/login`, `/signup`) are top-level routes outside `MainShellRoute` (no tab bar).
 
-**Splash → Home transition:** `ref.listen` in `SplashScreen` detects `data` state → `const HomeRoute().go(context)`.
+## Form implementation pattern
+
+```dart
+final formKey = useMemoized(() => GlobalKey<FormState>());
+final emailController = useTextEditingController();
+// Validators live in core/validators/, passed to TextFormField.validator
+```
+
+## Freezed 3.x
+
+`@freezed abstract class X with _$X` — `abstract` is required.
+
+- Domain models: no `fromJson` factory → only `.freezed.dart` generated (no `.g.dart`).
+- DTOs: add `factory X.fromJson(Map<String, dynamic> json) => _$XFromJson(json);` → both `.freezed.dart` and `.g.dart` generated.
+
+## GoRouter 17.x + go_router_builder 4.x
+
+`class FooRoute extends GoRouteData with $FooRoute` — `with $RouteName` mixin is required.
+
+**Splash → auth/home transition:** `ref.listen` in `SplashScreen` reads auth state after splash init and calls `.go(context)` on the appropriate route.
