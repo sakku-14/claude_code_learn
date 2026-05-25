@@ -15,6 +15,7 @@ Dio dioClient(Ref ref) {
         connectTimeout: const Duration(seconds: 10),
         receiveTimeout: const Duration(seconds: 10),
         responseType: ResponseType.json,
+        headers: {'Content-Type': 'application/json'},
       ),
     )
     ..interceptors.addAll([

@@ -15,7 +15,9 @@ class SignUpScreen extends HookConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final formKey = useMemoized(() => GlobalKey<FormState>());
-    final nameController = useTextEditingController();
+    final lastNameController = useTextEditingController();
+    final firstNameController = useTextEditingController();
+    final ageController = useTextEditingController();
     final emailController = useTextEditingController();
     final passwordController = useTextEditingController();
     final confirmPasswordController = useTextEditingController();
@@ -49,11 +51,27 @@ class SignUpScreen extends HookConsumerWidget {
             children: [
               const SizedBox(height: 16),
               TextFormField(
-                controller: nameController,
+                controller: lastNameController,
                 keyboardType: TextInputType.name,
                 textInputAction: TextInputAction.next,
-                decoration: const InputDecoration(labelText: '表示名'),
-                validator: authValidators.name,
+                decoration: const InputDecoration(labelText: '姓'),
+                validator: authValidators.lastName,
+              ),
+              const SizedBox(height: 16),
+              TextFormField(
+                controller: firstNameController,
+                keyboardType: TextInputType.name,
+                textInputAction: TextInputAction.next,
+                decoration: const InputDecoration(labelText: '名'),
+                validator: authValidators.firstName,
+              ),
+              const SizedBox(height: 16),
+              TextFormField(
+                controller: ageController,
+                keyboardType: TextInputType.number,
+                textInputAction: TextInputAction.next,
+                decoration: const InputDecoration(labelText: '年齢'),
+                validator: authValidators.age,
               ),
               const SizedBox(height: 16),
               TextFormField(
@@ -83,9 +101,11 @@ class SignUpScreen extends HookConsumerWidget {
                     : () {
                         if (formKey.currentState!.validate()) {
                           ref.read(authControllerProvider.notifier).signUp(
-                                nameController.text,
-                                emailController.text,
-                                passwordController.text,
+                                firstName: firstNameController.text,
+                                lastName: lastNameController.text,
+                                age: int.parse(ageController.text),
+                                email: emailController.text,
+                                password: passwordController.text,
                               );
                         }
                       },

@@ -18,8 +18,21 @@ class AuthValidators {
     return null;
   }
 
-  String? name(String? value) {
-    if (value == null || value.isEmpty) return '表示名を入力してください';
+  String? firstName(String? value) {
+    if (value == null || value.isEmpty) return '名を入力してください';
+    return null;
+  }
+
+  String? lastName(String? value) {
+    if (value == null || value.isEmpty) return '姓を入力してください';
+    return null;
+  }
+
+  String? age(String? value) {
+    if (value == null || value.isEmpty) return '年齢を入力してください';
+    final parsed = int.tryParse(value);
+    if (parsed == null) return '数値で入力してください';
+    if (parsed < 0 || parsed > 150) return '有効な年齢を入力してください';
     return null;
   }
 

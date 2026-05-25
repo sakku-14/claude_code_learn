@@ -24,11 +24,23 @@ class AuthController extends _$AuthController {
     );
   }
 
-  Future<void> signUp(String name, String email, String password) async {
+  Future<void> signUp({
+    required String firstName,
+    required String lastName,
+    required int age,
+    required String email,
+    required String password,
+  }) async {
     state = const AsyncLoading();
     state = await AsyncValue.guard<User?>(
       () => ref.read(authRepositoryProvider).signUp(
-            SignUpRequest(name: name, email: email, password: password),
+            SignUpRequest(
+              firstName: firstName,
+              lastName: lastName,
+              age: age,
+              email: email,
+              password: password,
+            ),
           ),
     );
   }

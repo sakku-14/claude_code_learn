@@ -6,7 +6,9 @@ part 'sign_up_request.g.dart';
 @freezed
 abstract class SignUpRequest with _$SignUpRequest {
   const factory SignUpRequest({
-    required String name,
+    required String firstName,
+    required String lastName,
+    required int age,
     required String email,
     required String password,
   }) = _SignUpRequest;
