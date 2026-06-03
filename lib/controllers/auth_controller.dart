@@ -15,11 +15,11 @@ class AuthController extends _$AuthController {
     return null;
   }
 
-  Future<void> login(String email, String password) async {
+  Future<void> login(String username, String password) async {
     state = const AsyncLoading();
     state = await AsyncValue.guard<User?>(
       () => ref.read(authRepositoryProvider).login(
-            LoginRequest(email: email, password: password),
+            LoginRequest(username: username, password: password),
           ),
     );
   }

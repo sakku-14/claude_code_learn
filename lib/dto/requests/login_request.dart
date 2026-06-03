@@ -6,8 +6,9 @@ part 'login_request.g.dart';
 @freezed
 abstract class LoginRequest with _$LoginRequest {
   const factory LoginRequest({
-    required String email,
+    required String username,
     required String password,
+    int? expiresInMins,
   }) = _LoginRequest;
 
   factory LoginRequest.fromJson(Map<String, dynamic> json) =>

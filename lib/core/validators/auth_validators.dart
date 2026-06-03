@@ -5,6 +5,11 @@ class AuthValidators {
 
   const AuthValidators._();
 
+  String? username(String? value) {
+    if (value == null || value.isEmpty) return 'ユーザー名を入力してください';
+    return null;
+  }
+
   String? email(String? value) {
     if (value == null || value.isEmpty) return 'メールアドレスを入力してください';
     final emailRegex = RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$');

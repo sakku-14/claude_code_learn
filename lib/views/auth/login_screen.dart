@@ -1,12 +1,11 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_hooks/flutter_hooks.dart';
-import 'package:hooks_riverpod/hooks_riverpod.dart';
-
 import 'package:claude_code_learn/controllers/auth_controller.dart';
 import 'package:claude_code_learn/core/router/app_router.dart';
 import 'package:claude_code_learn/core/validators/auth_validators.dart';
 import 'package:claude_code_learn/models/user.dart';
 import 'package:claude_code_learn/views/auth/widgets/password_field.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_hooks/flutter_hooks.dart';
+import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 class LoginScreen extends HookConsumerWidget {
   const LoginScreen({super.key});
@@ -14,7 +13,7 @@ class LoginScreen extends HookConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final formKey = useMemoized(() => GlobalKey<FormState>());
-    final emailController = useTextEditingController();
+    final usernameController = useTextEditingController();
     final passwordController = useTextEditingController();
 
     final authAsync = ref.watch(authControllerProvider);
@@ -24,10 +23,11 @@ class LoginScreen extends HookConsumerWidget {
         data: (user) {
           if (user != null) const Tab1Route().go(context);
         },
-        error: (e, _) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text(e.toString())),
-          );
+        error: (e, st) {
+          print('>>>>>>>>>>> Login failed: $e\n $st');
+          ScaffoldMessenger.of(
+            context,
+          ).showSnackBar(SnackBar(content: Text(e.toString())));
         },
       );
     });
@@ -46,11 +46,11 @@ class LoginScreen extends HookConsumerWidget {
             children: [
               const SizedBox(height: 16),
               TextFormField(
-                controller: emailController,
-                keyboardType: TextInputType.emailAddress,
+                controller: usernameController,
+                keyboardType: TextInputType.text,
                 textInputAction: TextInputAction.next,
-                decoration: const InputDecoration(labelText: 'メールアドレス'),
-                validator: authValidators.email,
+                decoration: const InputDecoration(labelText: 'ユーザー名'),
+                validator: authValidators.username,
               ),
               const SizedBox(height: 16),
               PasswordField(
@@ -64,8 +64,10 @@ class LoginScreen extends HookConsumerWidget {
                     ? null
                     : () {
                         if (formKey.currentState!.validate()) {
-                          ref.read(authControllerProvider.notifier).login(
-                                emailController.text,
+                          ref
+                              .read(authControllerProvider.notifier)
+                              .login(
+                                usernameController.text,
                                 passwordController.text,
                               );
                         }

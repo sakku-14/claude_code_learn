@@ -8,9 +8,14 @@ part of 'login_request.dart';
 
 _LoginRequest _$LoginRequestFromJson(Map<String, dynamic> json) =>
     _LoginRequest(
-      email: json['email'] as String,
+      username: json['username'] as String,
       password: json['password'] as String,
+      expiresInMins: (json['expiresInMins'] as num?)?.toInt(),
     );
 
 Map<String, dynamic> _$LoginRequestToJson(_LoginRequest instance) =>
-    <String, dynamic>{'email': instance.email, 'password': instance.password};
+    <String, dynamic>{
+      'username': instance.username,
+      'password': instance.password,
+      'expiresInMins': instance.expiresInMins,
+    };
