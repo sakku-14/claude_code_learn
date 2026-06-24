@@ -3,7 +3,8 @@
     "allow": [
       "Bash(fvm flutter *)",
       "Bash(fvm dart *)",
-      "Bash(git *)"
+      "Bash(git *)",
+      "Bash(xargs cat)"
     ]
   }
 }
