@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
-import 'package:claude_code_learn/core/network/api_error_type.dart';
-import 'package:claude_code_learn/core/network/api_exception.dart';
+import 'package:claude_code_learn/core/network/api_error_message.dart';
 
 class ApiErrorView extends StatelessWidget {
   const ApiErrorView({required this.error, this.onRetry, super.key});
@@ -11,7 +10,7 @@ class ApiErrorView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final message = _messageFor(error);
+    final message = apiErrorMessage(error);
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
@@ -24,18 +23,5 @@ class ApiErrorView extends StatelessWidget {
         ],
       ],
     );
-  }
-
-  String _messageFor(Object error) {
-    if (error is! ApiException) return '予期せぬエラーが発生しました';
-    return switch (error) {
-      NetworkApiException() => 'ネットワーク接続を確認してください',
-      TimeoutApiException() => '通信がタイムアウトしました',
-      ServerApiException(:final statusCode, :final errorType) => switch (errorType) {
-          ApiErrorType.notFound => 'データが見つかりませんでした',
-          ApiErrorType.unknown => 'エラーが発生しました（$statusCode）',
-        },
-      UnknownApiException() => '予期せぬエラーが発生しました',
-    };
   }
 }

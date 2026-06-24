@@ -11,6 +11,7 @@ import 'package:claude_code_learn/views/tab2/tab2_screen.dart';
 import 'package:claude_code_learn/views/tab3/tab3_screen.dart';
 import 'package:claude_code_learn/views/tab4/tab4_screen.dart';
 import 'package:claude_code_learn/views/post/post_screen.dart';
+import 'package:claude_code_learn/views/profile/profile_screen.dart';
 
 part 'app_router.g.dart';
 
@@ -130,6 +131,16 @@ class PostRoute extends GoRouteData with $PostRoute {
   Widget build(BuildContext context, GoRouterState state) => PostScreen(id: id);
 }
 
+@TypedGoRoute<ProfileRoute>(path: '/profile')
+@immutable
+class ProfileRoute extends GoRouteData with $ProfileRoute {
+  const ProfileRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) =>
+      const ProfileScreen();
+}
+
 @Riverpod(keepAlive: true)
 GoRouter appRouter(Ref ref) {
   return GoRouter(
@@ -140,6 +151,7 @@ GoRouter appRouter(Ref ref) {
       $signUpRoute,
       $mainShellRoute,
       $postRoute,
+      $profileRoute,
     ],
   );
 }

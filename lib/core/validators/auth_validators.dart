@@ -5,8 +5,8 @@ class AuthValidators {
 
   const AuthValidators._();
 
-  String? username(String? value) {
-    if (value == null || value.isEmpty) return 'ユーザー名を入力してください';
+  String? name(String? value) {
+    if (value == null || value.isEmpty) return '名前を入力してください';
     return null;
   }
 
@@ -20,24 +20,6 @@ class AuthValidators {
   String? password(String? value) {
     if (value == null || value.isEmpty) return 'パスワードを入力してください';
     if (value.length < 8) return 'パスワードは8文字以上で入力してください';
-    return null;
-  }
-
-  String? firstName(String? value) {
-    if (value == null || value.isEmpty) return '名を入力してください';
-    return null;
-  }
-
-  String? lastName(String? value) {
-    if (value == null || value.isEmpty) return '姓を入力してください';
-    return null;
-  }
-
-  String? age(String? value) {
-    if (value == null || value.isEmpty) return '年齢を入力してください';
-    final parsed = int.tryParse(value);
-    if (parsed == null) return '数値で入力してください';
-    if (parsed < 0 || parsed > 150) return '有効な年齢を入力してください';
     return null;
   }
 

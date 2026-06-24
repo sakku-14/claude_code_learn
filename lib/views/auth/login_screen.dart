@@ -1,4 +1,6 @@
 import 'package:claude_code_learn/controllers/auth_controller.dart';
+import 'package:claude_code_learn/core/logging/app_logger.dart';
+import 'package:claude_code_learn/core/network/api_error_message.dart';
 import 'package:claude_code_learn/core/router/app_router.dart';
 import 'package:claude_code_learn/core/validators/auth_validators.dart';
 import 'package:claude_code_learn/models/user.dart';
@@ -13,7 +15,7 @@ class LoginScreen extends HookConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final formKey = useMemoized(() => GlobalKey<FormState>());
-    final usernameController = useTextEditingController();
+    final emailController = useTextEditingController();
     final passwordController = useTextEditingController();
 
     final authAsync = ref.watch(authControllerProvider);
@@ -24,10 +26,10 @@ class LoginScreen extends HookConsumerWidget {
           if (user != null) const Tab1Route().go(context);
         },
         error: (e, st) {
-          print('>>>>>>>>>>> Login failed: $e\n $st');
+          appLogger.w('Login failed', error: e, stackTrace: st);
           ScaffoldMessenger.of(
             context,
-          ).showSnackBar(SnackBar(content: Text(e.toString())));
+          ).showSnackBar(SnackBar(content: Text(apiErrorMessage(e))));
         },
       );
     });
@@ -46,11 +48,11 @@ class LoginScreen extends HookConsumerWidget {
             children: [
               const SizedBox(height: 16),
               TextFormField(
-                controller: usernameController,
-                keyboardType: TextInputType.text,
+                controller: emailController,
+                keyboardType: TextInputType.emailAddress,
                 textInputAction: TextInputAction.next,
-                decoration: const InputDecoration(labelText: 'ユーザー名'),
-                validator: authValidators.username,
+                decoration: const InputDecoration(labelText: 'メールアドレス'),
+                validator: authValidators.email,
               ),
               const SizedBox(height: 16),
               PasswordField(
@@ -67,7 +69,7 @@ class LoginScreen extends HookConsumerWidget {
                           ref
                               .read(authControllerProvider.notifier)
                               .login(
-                                usernameController.text,
+                                emailController.text,
                                 passwordController.text,
                               );
                         }

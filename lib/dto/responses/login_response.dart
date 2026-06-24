@@ -8,13 +8,10 @@ part 'login_response.g.dart';
 @freezed
 abstract class LoginResponse with _$LoginResponse {
   const factory LoginResponse({
+    required String token,
     required int id,
-    required String username,
+    required String name,
     required String email,
-    required String firstName,
-    required String lastName,
-    required String accessToken,
-    required String refreshToken,
   }) = _LoginResponse;
 
   factory LoginResponse.fromJson(Map<String, dynamic> json) =>
@@ -22,11 +19,5 @@ abstract class LoginResponse with _$LoginResponse {
 }
 
 extension LoginResponseX on LoginResponse {
-  User toDomain() => User(
-        id: id.toString(),
-        firstName: firstName,
-        lastName: lastName,
-        age: 0,
-        email: email,
-      );
+  User toDomain() => User(id: id, name: name, email: email);
 }

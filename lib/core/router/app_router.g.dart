@@ -12,6 +12,7 @@ List<RouteBase> get $appRoutes => [
   $loginRoute,
   $signUpRoute,
   $postRoute,
+  $profileRoute,
 ];
 
 RouteBase get $splashRoute =>
@@ -222,6 +223,29 @@ mixin $PostRoute on GoRouteData {
   void replace(BuildContext context) => context.replace(location);
 }
 
+RouteBase get $profileRoute =>
+    GoRouteData.$route(path: '/profile', factory: $ProfileRoute._fromState);
+
+mixin $ProfileRoute on GoRouteData {
+  static ProfileRoute _fromState(GoRouterState state) => const ProfileRoute();
+
+  @override
+  String get location => GoRouteData.$location('/profile');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
 // **************************************************************************
 // RiverpodGenerator
 // **************************************************************************
@@ -268,4 +292,4 @@ final class AppRouterProvider
   }
 }
 
-String _$appRouterHash() => r'83349bbb363fc7a9c2179b1d1b892208663c05b7';
+String _$appRouterHash() => r'aba457b90abaa21c06bf02a63bb7d9e0dccdda01';

@@ -5,10 +5,9 @@ part 'sign_up_request.g.dart';
 
 @freezed
 abstract class SignUpRequest with _$SignUpRequest {
+  // POST /auth/register のリクエストボディ。
   const factory SignUpRequest({
-    required String firstName,
-    required String lastName,
-    required int age,
+    required String name,
     required String email,
     required String password,
   }) = _SignUpRequest;

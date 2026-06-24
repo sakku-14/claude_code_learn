@@ -47,7 +47,7 @@ final class DioClientProvider extends $FunctionalProvider<Dio, Dio, Dio>
   }
 }
 
-String _$dioClientHash() => r'5a3faa46042596e92d2d0012b33eb920210a534e';
+String _$dioClientHash() => r'a7a476619ca612dbba277ce2e8336eb4554f85e5';
 
 @ProviderFor(apiClient)
 final apiClientProvider = ApiClientProvider._();

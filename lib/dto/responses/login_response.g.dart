@@ -8,22 +8,16 @@ part of 'login_response.dart';
 
 _LoginResponse _$LoginResponseFromJson(Map<String, dynamic> json) =>
     _LoginResponse(
+      token: json['token'] as String,
       id: (json['id'] as num).toInt(),
-      username: json['username'] as String,
+      name: json['name'] as String,
       email: json['email'] as String,
-      firstName: json['firstName'] as String,
-      lastName: json['lastName'] as String,
-      accessToken: json['accessToken'] as String,
-      refreshToken: json['refreshToken'] as String,
     );
 
 Map<String, dynamic> _$LoginResponseToJson(_LoginResponse instance) =>
     <String, dynamic>{
+      'token': instance.token,
       'id': instance.id,
-      'username': instance.username,
+      'name': instance.name,
       'email': instance.email,
-      'firstName': instance.firstName,
-      'lastName': instance.lastName,
-      'accessToken': instance.accessToken,
-      'refreshToken': instance.refreshToken,
     };

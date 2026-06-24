@@ -10,18 +10,28 @@ class SplashScreen extends HookConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    ref.listen<AsyncValue<void>>(splashInitProvider, (prev, next) {
-      next.whenOrNull(
-        data: (_) {
-          final User? user = ref.read(authControllerProvider).value;
-          if (user != null) {
-            const Tab1Route().go(context);
-          } else {
-            const LoginRoute().go(context);
-          }
-        },
-      );
-    });
+    // スプラッシュ表示完了 かつ セッション復元（authController）完了の
+    // 両方が揃ってから遷移先を決める。
+    void routeIfReady() {
+      final splashDone = ref.read(splashInitProvider).hasValue;
+      final auth = ref.read(authControllerProvider);
+      if (!splashDone || auth.isLoading) return;
+      final User? user = auth.value;
+      if (user != null) {
+        const Tab1Route().go(context);
+      } else {
+        const LoginRoute().go(context);
+      }
+    }
+
+    ref.listen<AsyncValue<void>>(
+      splashInitProvider,
+      (prev, next) => routeIfReady(),
+    );
+    ref.listen<AsyncValue<User?>>(
+      authControllerProvider,
+      (prev, next) => routeIfReady(),
+    );
 
     final splashAsync = ref.watch(splashInitProvider);
 

@@ -125,12 +125,12 @@ return unknown(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  network,TResult Function()?  timeout,TResult Function( int statusCode,  ApiErrorType errorType,  String? message)?  server,TResult Function( Object? cause)?  unknown,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  network,TResult Function()?  timeout,TResult Function( int statusCode,  ApiErrorType errorType,  String? message,  Map<String, String>? fieldErrors)?  server,TResult Function( Object? cause)?  unknown,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case NetworkApiException() when network != null:
 return network();case TimeoutApiException() when timeout != null:
 return timeout();case ServerApiException() when server != null:
-return server(_that.statusCode,_that.errorType,_that.message);case UnknownApiException() when unknown != null:
+return server(_that.statusCode,_that.errorType,_that.message,_that.fieldErrors);case UnknownApiException() when unknown != null:
 return unknown(_that.cause);case _:
   return orElse();
 
@@ -149,12 +149,12 @@ return unknown(_that.cause);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  network,required TResult Function()  timeout,required TResult Function( int statusCode,  ApiErrorType errorType,  String? message)  server,required TResult Function( Object? cause)  unknown,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  network,required TResult Function()  timeout,required TResult Function( int statusCode,  ApiErrorType errorType,  String? message,  Map<String, String>? fieldErrors)  server,required TResult Function( Object? cause)  unknown,}) {final _that = this;
 switch (_that) {
 case NetworkApiException():
 return network();case TimeoutApiException():
 return timeout();case ServerApiException():
-return server(_that.statusCode,_that.errorType,_that.message);case UnknownApiException():
+return server(_that.statusCode,_that.errorType,_that.message,_that.fieldErrors);case UnknownApiException():
 return unknown(_that.cause);}
 }
 /// A variant of `when` that fallback to returning `null`
@@ -169,12 +169,12 @@ return unknown(_that.cause);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  network,TResult? Function()?  timeout,TResult? Function( int statusCode,  ApiErrorType errorType,  String? message)?  server,TResult? Function( Object? cause)?  unknown,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  network,TResult? Function()?  timeout,TResult? Function( int statusCode,  ApiErrorType errorType,  String? message,  Map<String, String>? fieldErrors)?  server,TResult? Function( Object? cause)?  unknown,}) {final _that = this;
 switch (_that) {
 case NetworkApiException() when network != null:
 return network();case TimeoutApiException() when timeout != null:
 return timeout();case ServerApiException() when server != null:
-return server(_that.statusCode,_that.errorType,_that.message);case UnknownApiException() when unknown != null:
+return server(_that.statusCode,_that.errorType,_that.message,_that.fieldErrors);case UnknownApiException() when unknown != null:
 return unknown(_that.cause);case _:
   return null;
 
@@ -251,12 +251,21 @@ String toString() {
 
 
 class ServerApiException implements ApiException {
-  const ServerApiException({required this.statusCode, required this.errorType, this.message});
+  const ServerApiException({required this.statusCode, required this.errorType, this.message, final  Map<String, String>? fieldErrors}): _fieldErrors = fieldErrors;
   
 
  final  int statusCode;
  final  ApiErrorType errorType;
  final  String? message;
+ final  Map<String, String>? _fieldErrors;
+ Map<String, String>? get fieldErrors {
+  final value = _fieldErrors;
+  if (value == null) return null;
+  if (_fieldErrors is EqualUnmodifiableMapView) return _fieldErrors;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableMapView(value);
+}
+
 
 /// Create a copy of ApiException
 /// with the given fields replaced by the non-null parameter values.
@@ -268,16 +277,16 @@ $ServerApiExceptionCopyWith<ServerApiException> get copyWith => _$ServerApiExcep
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ServerApiException&&(identical(other.statusCode, statusCode) || other.statusCode == statusCode)&&(identical(other.errorType, errorType) || other.errorType == errorType)&&(identical(other.message, message) || other.message == message));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ServerApiException&&(identical(other.statusCode, statusCode) || other.statusCode == statusCode)&&(identical(other.errorType, errorType) || other.errorType == errorType)&&(identical(other.message, message) || other.message == message)&&const DeepCollectionEquality().equals(other._fieldErrors, _fieldErrors));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,statusCode,errorType,message);
+int get hashCode => Object.hash(runtimeType,statusCode,errorType,message,const DeepCollectionEquality().hash(_fieldErrors));
 
 @override
 String toString() {
-  return 'ApiException.server(statusCode: $statusCode, errorType: $errorType, message: $message)';
+  return 'ApiException.server(statusCode: $statusCode, errorType: $errorType, message: $message, fieldErrors: $fieldErrors)';
 }
 
 
@@ -288,7 +297,7 @@ abstract mixin class $ServerApiExceptionCopyWith<$Res> implements $ApiExceptionC
   factory $ServerApiExceptionCopyWith(ServerApiException value, $Res Function(ServerApiException) _then) = _$ServerApiExceptionCopyWithImpl;
 @useResult
 $Res call({
- int statusCode, ApiErrorType errorType, String? message
+ int statusCode, ApiErrorType errorType, String? message, Map<String, String>? fieldErrors
 });
 
 
@@ -305,12 +314,13 @@ class _$ServerApiExceptionCopyWithImpl<$Res>
 
 /// Create a copy of ApiException
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? statusCode = null,Object? errorType = null,Object? message = freezed,}) {
+@pragma('vm:prefer-inline') $Res call({Object? statusCode = null,Object? errorType = null,Object? message = freezed,Object? fieldErrors = freezed,}) {
   return _then(ServerApiException(
 statusCode: null == statusCode ? _self.statusCode : statusCode // ignore: cast_nullable_to_non_nullable
 as int,errorType: null == errorType ? _self.errorType : errorType // ignore: cast_nullable_to_non_nullable
 as ApiErrorType,message: freezed == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
-as String?,
+as String?,fieldErrors: freezed == fieldErrors ? _self._fieldErrors : fieldErrors // ignore: cast_nullable_to_non_nullable
+as Map<String, String>?,
   ));
 }
 

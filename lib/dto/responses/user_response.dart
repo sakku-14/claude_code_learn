@@ -9,9 +9,7 @@ part 'user_response.g.dart';
 abstract class UserResponse with _$UserResponse {
   const factory UserResponse({
     required int id,
-    required String firstName,
-    required String lastName,
-    required int age,
+    required String name,
     required String email,
   }) = _UserResponse;
 
@@ -20,11 +18,5 @@ abstract class UserResponse with _$UserResponse {
 }
 
 extension UserResponseX on UserResponse {
-  User toDomain() => User(
-        id: id.toString(),
-        firstName: firstName,
-        lastName: lastName,
-        age: age,
-        email: email,
-      );
+  User toDomain() => User(id: id, name: name, email: email);
 }

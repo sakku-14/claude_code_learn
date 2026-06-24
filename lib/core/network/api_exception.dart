@@ -12,6 +12,7 @@ sealed class ApiException with _$ApiException implements Exception {
     required int statusCode,
     required ApiErrorType errorType,
     String? message,
+    Map<String, String>? fieldErrors,
   }) = ServerApiException;
   const factory ApiException.unknown({Object? cause}) = UnknownApiException;
 }

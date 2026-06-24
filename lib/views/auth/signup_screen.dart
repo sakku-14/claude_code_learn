@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import 'package:claude_code_learn/controllers/auth_controller.dart';
+import 'package:claude_code_learn/core/network/api_error_message.dart';
 import 'package:claude_code_learn/core/router/app_router.dart';
 import 'package:claude_code_learn/core/validators/auth_validators.dart';
 import 'package:claude_code_learn/models/user.dart';
@@ -15,9 +16,7 @@ class SignUpScreen extends HookConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final formKey = useMemoized(() => GlobalKey<FormState>());
-    final lastNameController = useTextEditingController();
-    final firstNameController = useTextEditingController();
-    final ageController = useTextEditingController();
+    final nameController = useTextEditingController();
     final emailController = useTextEditingController();
     final passwordController = useTextEditingController();
     final confirmPasswordController = useTextEditingController();
@@ -31,7 +30,7 @@ class SignUpScreen extends HookConsumerWidget {
         },
         error: (e, _) {
           ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text(e.toString())),
+            SnackBar(content: Text(apiErrorMessage(e))),
           );
         },
       );
@@ -51,27 +50,11 @@ class SignUpScreen extends HookConsumerWidget {
             children: [
               const SizedBox(height: 16),
               TextFormField(
-                controller: lastNameController,
+                controller: nameController,
                 keyboardType: TextInputType.name,
                 textInputAction: TextInputAction.next,
-                decoration: const InputDecoration(labelText: '姓'),
-                validator: authValidators.lastName,
-              ),
-              const SizedBox(height: 16),
-              TextFormField(
-                controller: firstNameController,
-                keyboardType: TextInputType.name,
-                textInputAction: TextInputAction.next,
-                decoration: const InputDecoration(labelText: '名'),
-                validator: authValidators.firstName,
-              ),
-              const SizedBox(height: 16),
-              TextFormField(
-                controller: ageController,
-                keyboardType: TextInputType.number,
-                textInputAction: TextInputAction.next,
-                decoration: const InputDecoration(labelText: '年齢'),
-                validator: authValidators.age,
+                decoration: const InputDecoration(labelText: '名前'),
+                validator: authValidators.name,
               ),
               const SizedBox(height: 16),
               TextFormField(
@@ -101,9 +84,7 @@ class SignUpScreen extends HookConsumerWidget {
                     : () {
                         if (formKey.currentState!.validate()) {
                           ref.read(authControllerProvider.notifier).signUp(
-                                firstName: firstNameController.text,
-                                lastName: lastNameController.text,
-                                age: int.parse(ageController.text),
+                                name: nameController.text,
                                 email: emailController.text,
                                 password: passwordController.text,
                               );
