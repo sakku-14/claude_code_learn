@@ -47,3 +47,6 @@ app.*.map.json
 /linux/
 /macos/
 /windows/
+
+# 環境別 API 設定（実IPを含むためコミットしない）
+/config/dev.json
