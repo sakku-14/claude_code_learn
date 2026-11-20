@@ -4,6 +4,7 @@ enum ApiErrorType {
   unauthorized('UNAUTHORIZED'),
   notFound('NOT_FOUND'),
   conflict('CONFLICT'),
+  rateLimited('RATE_LIMITED'),
   internalError('INTERNAL_ERROR'),
   unknown('UNKNOWN');
 

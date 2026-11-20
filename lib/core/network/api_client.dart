@@ -3,6 +3,7 @@ import 'package:retrofit/retrofit.dart';
 
 import 'package:claude_code_learn/dto/requests/login_request.dart';
 import 'package:claude_code_learn/dto/requests/sign_up_request.dart';
+import 'package:claude_code_learn/dto/requests/update_profile_request.dart';
 import 'package:claude_code_learn/dto/responses/login_response.dart';
 import 'package:claude_code_learn/dto/responses/message_response.dart';
 import 'package:claude_code_learn/dto/responses/post_response.dart';
@@ -30,6 +31,9 @@ abstract class ApiClient {
 
   @GET('/users/me')
   Future<UserResponse> getMe();
+
+  @PATCH('/users/me')
+  Future<UserResponse> updateMe(@Body() UpdateProfileRequest req);
 
   @DELETE('/users/me')
   Future<void> deleteMe();

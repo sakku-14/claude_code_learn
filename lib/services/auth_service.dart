@@ -6,6 +6,7 @@ import 'package:claude_code_learn/core/network/api_exception.dart';
 import 'package:claude_code_learn/core/network/dio_client.dart';
 import 'package:claude_code_learn/dto/requests/login_request.dart';
 import 'package:claude_code_learn/dto/requests/sign_up_request.dart';
+import 'package:claude_code_learn/dto/requests/update_profile_request.dart';
 import 'package:claude_code_learn/dto/responses/login_response.dart';
 import 'package:claude_code_learn/dto/responses/user_response.dart';
 import 'package:claude_code_learn/models/user.dart';
@@ -45,6 +46,14 @@ class AuthService {
   Future<User> getMe() async {
     return _guard(() async {
       final response = await _api.getMe();
+      return response.toDomain();
+    });
+  }
+
+  /// プロフィール（名前）を更新し、更新後のユーザーを返す。
+  Future<User> updateProfile(UpdateProfileRequest req) async {
+    return _guard(() async {
+      final response = await _api.updateMe(req);
       return response.toDomain();
     });
   }

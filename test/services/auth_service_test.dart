@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:claude_code_learn/core/network/api_exception.dart';
 import 'package:claude_code_learn/dto/requests/login_request.dart';
 import 'package:claude_code_learn/dto/requests/sign_up_request.dart';
+import 'package:claude_code_learn/dto/requests/update_profile_request.dart';
 import 'package:claude_code_learn/models/user.dart';
 import 'package:claude_code_learn/services/auth_service.dart';
 import 'package:claude_code_learn/services/token_storage.dart';
@@ -80,6 +81,30 @@ void main() {
 
       expect(await storage.readAccessToken(), isNull);
       expect(await storage.readRefreshToken(), isNull);
+    });
+  });
+
+  group('updateProfile', () {
+    test('PATCH /users/me のレスポンスをドメインモデルに変換して返す', () async {
+      final result = await service.updateProfile(
+        const UpdateProfileRequest(name: '新しい名前'),
+      );
+
+      expect(api.lastUpdateMeRequest?.name, '新しい名前');
+      expect(result, user.copyWith(name: '新しい名前'));
+    });
+
+    test('DioException に包まれた ApiException をそのまま投げる', () async {
+      const error = ApiException.network();
+      api.updateMeError = DioException(
+        requestOptions: RequestOptions(path: '/users/me'),
+        error: error,
+      );
+
+      await expectLater(
+        service.updateProfile(const UpdateProfileRequest(name: 'x')),
+        throwsA(error),
+      );
     });
   });
 }
