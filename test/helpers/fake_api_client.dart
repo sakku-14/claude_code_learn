@@ -1,6 +1,7 @@
 import 'package:claude_code_learn/core/network/api_client.dart';
 import 'package:claude_code_learn/dto/requests/login_request.dart';
 import 'package:claude_code_learn/dto/requests/sign_up_request.dart';
+import 'package:claude_code_learn/dto/requests/update_profile_request.dart';
 import 'package:claude_code_learn/dto/responses/login_response.dart';
 import 'package:claude_code_learn/dto/responses/message_response.dart';
 import 'package:claude_code_learn/dto/responses/post_response.dart';
@@ -17,6 +18,8 @@ class FakeApiClient implements ApiClient {
   );
   Object? logoutError;
   Object? deleteMeError;
+  Object? updateMeError;
+  UpdateProfileRequest? lastUpdateMeRequest;
 
   int logoutCalls = 0;
   int deleteMeCalls = 0;
@@ -38,6 +41,13 @@ class FakeApiClient implements ApiClient {
   Future<void> deleteMe() async {
     deleteMeCalls++;
     if (deleteMeError != null) throw deleteMeError!;
+  }
+
+  @override
+  Future<UserResponse> updateMe(UpdateProfileRequest req) async {
+    lastUpdateMeRequest = req;
+    if (updateMeError != null) throw updateMeError!;
+    return UserResponse(id: 1, name: req.name, email: 'taro@example.com');
   }
 
   @override

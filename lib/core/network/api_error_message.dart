@@ -39,6 +39,7 @@ String _serverMessage(
     ApiErrorType.unauthorized => '認証に失敗しました',
     ApiErrorType.notFound => 'データが見つかりませんでした',
     ApiErrorType.conflict => 'すでに登録されています',
+    ApiErrorType.rateLimited => 'しばらく時間をおいてから再度お試しください',
     ApiErrorType.internalError => 'サーバーエラーが発生しました',
     ApiErrorType.unknown => 'エラーが発生しました（$statusCode）',
   };

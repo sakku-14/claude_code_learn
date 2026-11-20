@@ -3,6 +3,7 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import 'package:claude_code_learn/controllers/auth_controller.dart';
 import 'package:claude_code_learn/core/network/api_error_message.dart';
+import 'package:claude_code_learn/core/router/app_router.dart';
 import 'package:claude_code_learn/models/user.dart';
 
 class ProfileScreen extends HookConsumerWidget {
@@ -56,6 +57,8 @@ class _ProfileBody extends ConsumerWidget {
           leading: const Icon(Icons.person_outline),
           title: const Text('名前'),
           subtitle: Text(user.name),
+          trailing: const Icon(Icons.edit_outlined),
+          onTap: () => const ProfileEditRoute().push(context),
         ),
         ListTile(
           leading: const Icon(Icons.email_outlined),

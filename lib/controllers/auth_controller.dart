@@ -53,6 +53,13 @@ class AuthController extends _$AuthController {
     );
   }
 
+  /// プロフィール更新などで得た最新のユーザー情報を反映する。
+  /// ログイン中でなければ（更新中にログアウト・セッション切れになった等）何もしない。
+  void updateUser(User user) {
+    if (state.value == null) return;
+    state = AsyncData(user);
+  }
+
   /// API の成否にかかわらず未ログインにする（トークンは Service 層で破棄済み）。
   Future<void> logout() =>
       _endSession('Logout', () => ref.read(authRepositoryProvider).logout());

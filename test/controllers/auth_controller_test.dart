@@ -2,11 +2,13 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import 'package:claude_code_learn/controllers/auth_controller.dart';
+import 'package:claude_code_learn/controllers/profile_edit_controller.dart';
 import 'package:claude_code_learn/controllers/session_expired_controller.dart';
 import 'package:claude_code_learn/core/network/api_error_type.dart';
 import 'package:claude_code_learn/core/network/api_exception.dart';
 import 'package:claude_code_learn/dto/requests/login_request.dart';
 import 'package:claude_code_learn/dto/requests/sign_up_request.dart';
+import 'package:claude_code_learn/dto/requests/update_profile_request.dart';
 import 'package:claude_code_learn/models/user.dart';
 import 'package:claude_code_learn/repositories/auth_repository.dart';
 
@@ -40,6 +42,16 @@ class FakeAuthRepository implements AuthRepository {
   Future<void> deleteAccount() async {
     during?.call();
     if (deleteError != null) throw deleteError!;
+  }
+
+  UpdateProfileRequest? lastUpdateRequest;
+  Object? updateError;
+
+  @override
+  Future<User> updateProfile(UpdateProfileRequest req) async {
+    lastUpdateRequest = req;
+    if (updateError != null) throw updateError!;
+    return _user.copyWith(name: req.name);
   }
 
   @override
@@ -176,6 +188,53 @@ void main() {
 
       expect(container.read(authControllerProvider), const AsyncData<User?>(null));
       expect(expiredNotified(), isFalse);
+    });
+  });
+
+  group('ProfileEditController.save', () {
+    ProfileEditController editor() =>
+        container.read(profileEditControllerProvider.notifier);
+
+    setUp(() {
+      // autoDispose のため、テスト中は購読して破棄されないようにする。
+      container.listen(profileEditControllerProvider, (_, _) {});
+    });
+
+    test('前後の空白を除去して送信し、成功したら AuthController のユーザー名を更新する', () async {
+      repo.restoredUser = _user;
+      await container.read(authControllerProvider.future);
+
+      await editor().save('  新しい名前  ');
+
+      expect(repo.lastUpdateRequest?.name, '新しい名前');
+      expect(container.read(profileEditControllerProvider), isA<AsyncData<void>>());
+      expect(container.read(authControllerProvider).value?.name, '新しい名前');
+    });
+
+    test('失敗したとき、エラー状態になりユーザー情報は変わらない', () async {
+      repo.restoredUser = _user;
+      await container.read(authControllerProvider.future);
+      const error = ApiException.server(
+        statusCode: 400,
+        errorType: ApiErrorType.validationError,
+        fieldErrors: {'name': '50文字以内で入力してください'},
+      );
+      repo.updateError = error;
+
+      await editor().save('x');
+
+      expect(container.read(profileEditControllerProvider).error, error);
+      expect(container.read(authControllerProvider).value, _user);
+    });
+
+    test('更新中に未ログインになっていたら、ユーザー情報を復活させない', () async {
+      repo.restoredUser = _user;
+      await container.read(authControllerProvider.future);
+      notifier().handleUnauthorized();
+
+      await editor().save('新しい名前');
+
+      expect(container.read(authControllerProvider), const AsyncData<User?>(null));
     });
   });
 }

@@ -14,6 +14,7 @@ import 'package:claude_code_learn/views/tab2/tab2_screen.dart';
 import 'package:claude_code_learn/views/tab3/tab3_screen.dart';
 import 'package:claude_code_learn/views/tab4/tab4_screen.dart';
 import 'package:claude_code_learn/views/post/post_screen.dart';
+import 'package:claude_code_learn/views/profile/profile_edit_screen.dart';
 import 'package:claude_code_learn/views/profile/profile_screen.dart';
 
 part 'app_router.g.dart';
@@ -134,7 +135,10 @@ class PostRoute extends GoRouteData with $PostRoute {
   Widget build(BuildContext context, GoRouterState state) => PostScreen(id: id);
 }
 
-@TypedGoRoute<ProfileRoute>(path: '/profile')
+@TypedGoRoute<ProfileRoute>(
+  path: '/profile',
+  routes: [TypedGoRoute<ProfileEditRoute>(path: 'edit')],
+)
 @immutable
 class ProfileRoute extends GoRouteData with $ProfileRoute {
   const ProfileRoute();
@@ -142,6 +146,15 @@ class ProfileRoute extends GoRouteData with $ProfileRoute {
   @override
   Widget build(BuildContext context, GoRouterState state) =>
       const ProfileScreen();
+}
+
+@immutable
+class ProfileEditRoute extends GoRouteData with $ProfileEditRoute {
+  const ProfileEditRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) =>
+      const ProfileEditScreen();
 }
 
 /// 未ログインでも表示できるルート。スプラッシュは自身で遷移先を決めるため対象外にする。
