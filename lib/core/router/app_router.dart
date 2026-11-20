@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
+import 'package:claude_code_learn/controllers/auth_controller.dart';
+import 'package:claude_code_learn/models/user.dart';
+
 import 'package:claude_code_learn/views/auth/login_screen.dart';
 import 'package:claude_code_learn/views/auth/signup_screen.dart';
 import 'package:claude_code_learn/views/splash/splash_screen.dart';
@@ -141,10 +144,36 @@ class ProfileRoute extends GoRouteData with $ProfileRoute {
       const ProfileScreen();
 }
 
+/// 未ログインでも表示できるルート。スプラッシュは自身で遷移先を決めるため対象外にする。
+const _publicLocations = {'/splash', '/login', '/signup'};
+
+/// 認証状態に応じたリダイレクト先を返す。リダイレクト不要なら null。
+///
+/// 未ログイン（`AsyncData(null)`）で認証必須ルートにいれば `/login` へ戻す。
+/// ローディング中・エラー中は判定しない（各画面の処理に任せる）。
+String? authRedirect(String location, AsyncValue<User?> auth) {
+  final loggedOut = auth is AsyncData<User?> && auth.value == null;
+  if (loggedOut && !_publicLocations.contains(location)) {
+    return const LoginRoute().location;
+  }
+  return null;
+}
+
 @Riverpod(keepAlive: true)
 GoRouter appRouter(Ref ref) {
+  final authState = ValueNotifier<AsyncValue<User?>>(const AsyncLoading());
+  ref.listen<AsyncValue<User?>>(
+    authControllerProvider,
+    (_, next) => authState.value = next,
+    fireImmediately: true,
+  );
+  ref.onDispose(authState.dispose);
+
   return GoRouter(
     initialLocation: '/splash',
+    refreshListenable: authState,
+    redirect: (context, state) =>
+        authRedirect(state.matchedLocation, authState.value),
     routes: [
       $splashRoute,
       $loginRoute,

@@ -9,16 +9,28 @@ part 'token_storage.g.dart';
 class TokenStorage {
   const TokenStorage(this._storage);
 
-  static const _tokenKey = 'auth_token';
+  /// 旧バージョンから保存済みのアクセストークンを読めるようキー名は変えない。
+  static const _accessTokenKey = 'auth_token';
+  static const _refreshTokenKey = 'refresh_token';
 
   final FlutterSecureStorage _storage;
 
-  Future<void> save(String token) =>
-      _storage.write(key: _tokenKey, value: token);
+  Future<void> saveTokens({
+    required String accessToken,
+    required String refreshToken,
+  }) async {
+    await _storage.write(key: _accessTokenKey, value: accessToken);
+    await _storage.write(key: _refreshTokenKey, value: refreshToken);
+  }
 
-  Future<String?> read() => _storage.read(key: _tokenKey);
+  Future<String?> readAccessToken() => _storage.read(key: _accessTokenKey);
 
-  Future<void> clear() => _storage.delete(key: _tokenKey);
+  Future<String?> readRefreshToken() => _storage.read(key: _refreshTokenKey);
+
+  Future<void> clear() async {
+    await _storage.delete(key: _accessTokenKey);
+    await _storage.delete(key: _refreshTokenKey);
+  }
 }
 
 @Riverpod(keepAlive: true)

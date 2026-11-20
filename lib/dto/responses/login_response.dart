@@ -9,6 +9,7 @@ part 'login_response.g.dart';
 abstract class LoginResponse with _$LoginResponse {
   const factory LoginResponse({
     required String token,
+    required String refreshToken,
     required int id,
     required String name,
     required String email,

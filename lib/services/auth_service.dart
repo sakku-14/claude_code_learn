@@ -22,7 +22,10 @@ class AuthService {
   Future<User> login(LoginRequest req) async {
     return _guard(() async {
       final response = await _api.login(req);
-      await _tokenStorage.save(response.token);
+      await _tokenStorage.saveTokens(
+        accessToken: response.token,
+        refreshToken: response.refreshToken,
+      );
       return response.toDomain();
     });
   }
@@ -30,7 +33,10 @@ class AuthService {
   Future<User> signUp(SignUpRequest req) async {
     return _guard(() async {
       final response = await _api.register(req);
-      await _tokenStorage.save(response.token);
+      await _tokenStorage.saveTokens(
+        accessToken: response.token,
+        refreshToken: response.refreshToken,
+      );
       return response.toDomain();
     });
   }

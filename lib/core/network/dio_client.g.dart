@@ -47,7 +47,47 @@ final class DioClientProvider extends $FunctionalProvider<Dio, Dio, Dio>
   }
 }
 
-String _$dioClientHash() => r'a7a476619ca612dbba277ce2e8336eb4554f85e5';
+String _$dioClientHash() => r'97d27055191666c4872f2cfe7ff115b3d8f3fd25';
+
+@ProviderFor(refreshDioClient)
+final refreshDioClientProvider = RefreshDioClientProvider._();
+
+final class RefreshDioClientProvider extends $FunctionalProvider<Dio, Dio, Dio>
+    with $Provider<Dio> {
+  RefreshDioClientProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'refreshDioClientProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$refreshDioClientHash();
+
+  @$internal
+  @override
+  $ProviderElement<Dio> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  Dio create(Ref ref) {
+    return refreshDioClient(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(Dio value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<Dio>(value),
+    );
+  }
+}
+
+String _$refreshDioClientHash() => r'248c8edb3d03a1c7de48227f08358c155837a404';
 
 @ProviderFor(apiClient)
 final apiClientProvider = ApiClientProvider._();

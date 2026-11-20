@@ -1,4 +1,5 @@
 import 'package:claude_code_learn/controllers/auth_controller.dart';
+import 'package:claude_code_learn/controllers/session_expired_controller.dart';
 import 'package:claude_code_learn/core/logging/app_logger.dart';
 import 'package:claude_code_learn/core/network/api_error_message.dart';
 import 'package:claude_code_learn/core/router/app_router.dart';
@@ -19,6 +20,19 @@ class LoginScreen extends HookConsumerWidget {
     final passwordController = useTextEditingController();
 
     final authAsync = ref.watch(authControllerProvider);
+
+    // セッション切れで戻された場合のみ、表示時に 1 回だけ理由を伝える。
+    useEffect(() {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!context.mounted) return;
+        if (ref.read(sessionExpiredControllerProvider.notifier).consume()) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(content: Text('セッションの有効期限が切れました。再度ログインしてください')),
+          );
+        }
+      });
+      return null;
+    }, const []);
 
     ref.listen<AsyncValue<User?>>(authControllerProvider, (prev, next) {
       next.whenOrNull(
