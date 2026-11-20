@@ -47,7 +47,7 @@ final class DioClientProvider extends $FunctionalProvider<Dio, Dio, Dio>
   }
 }
 
-String _$dioClientHash() => r'97d27055191666c4872f2cfe7ff115b3d8f3fd25';
+String _$dioClientHash() => r'7df71ee5cbbfcdf388f7f72601613785d78503ad';
 
 @ProviderFor(refreshDioClient)
 final refreshDioClientProvider = RefreshDioClientProvider._();
@@ -87,7 +87,7 @@ final class RefreshDioClientProvider extends $FunctionalProvider<Dio, Dio, Dio>
   }
 }
 
-String _$refreshDioClientHash() => r'248c8edb3d03a1c7de48227f08358c155837a404';
+String _$refreshDioClientHash() => r'98d895113e7c2a0f36eba5b0e09a9c098c7ee5bc';
 
 @ProviderFor(apiClient)
 final apiClientProvider = ApiClientProvider._();

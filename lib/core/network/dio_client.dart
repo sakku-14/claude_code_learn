@@ -2,9 +2,9 @@ import 'package:dio/dio.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import 'package:claude_code_learn/core/constants/app_constants.dart';
-import 'package:claude_code_learn/core/logging/app_logger.dart';
 import 'package:claude_code_learn/core/network/api_client.dart';
 import 'package:claude_code_learn/core/network/api_error_interceptor.dart';
+import 'package:claude_code_learn/core/network/api_log_interceptor.dart';
 import 'package:claude_code_learn/core/network/auth_interceptor.dart';
 
 part 'dio_client.g.dart';
@@ -21,12 +21,6 @@ BaseOptions _baseOptions() => BaseOptions(
       },
     );
 
-LogInterceptor _logInterceptor() => LogInterceptor(
-      requestBody: true,
-      responseBody: true,
-      logPrint: (obj) => appLogger.d(obj),
-    );
-
 @Riverpod(keepAlive: true)
 Dio dioClient(Ref ref) {
   final dio = Dio(_baseOptions());
@@ -34,14 +28,14 @@ Dio dioClient(Ref ref) {
     ..interceptors.addAll([
       AuthInterceptor(ref, dio),
       ApiErrorInterceptor(),
-      _logInterceptor(),
+      ApiLogInterceptor(),
     ]);
 }
 
 @Riverpod(keepAlive: true)
 Dio refreshDioClient(Ref ref) {
   return Dio(_baseOptions())
-    ..interceptors.addAll([ApiErrorInterceptor(), _logInterceptor()]);
+    ..interceptors.addAll([ApiErrorInterceptor(), ApiLogInterceptor()]);
 }
 
 @Riverpod(keepAlive: true)
