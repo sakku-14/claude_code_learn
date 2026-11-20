@@ -16,8 +16,10 @@ fvm dart run build_runner build --delete-conflicting-outputs
 # Watch mode (auto-regenerate during development)
 fvm dart run build_runner watch --delete-conflicting-outputs
 
-# Run the app
-fvm flutter run
+# Run the app (dev: API 接続先を config/dev.json から注入)
+# 初回は config/dev.example.json を config/dev.json にコピーして Mac の IP を記入する
+fvm flutter run --dart-define-from-file=config/dev.json
+# Android Studio: 実行構成 "dev"（.run/dev.run.xml）を選んで Run / Debug
 
 # Run tests
 fvm flutter test
