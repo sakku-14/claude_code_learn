@@ -9,6 +9,7 @@ View → Controller → Repository → Service の 4 層 MVC と Riverpod 3.x �
 - [前提条件](#前提条件)
 - [セットアップ](#セットアップ)
 - [開発コマンド](#開発コマンド)
+- [実機での動作確認（Tailscale）](#実機での動作確認tailscale)
 - [ディレクトリ構成](#ディレクトリ構成)
 - [アーキテクチャ](#アーキテクチャ)
 - [コーディング規約](#コーディング規約)
@@ -80,6 +81,59 @@ fvm flutter run --dart-define-from-file=config/dev.json
 | ビルド | `fvm flutter build apk` / `ios` / `macos` / `web` |
 
 `@riverpod` / `@freezed` / `@TypedGoRoute` などのアノテーションを追加・変更したら、コード生成を再実行する。
+
+## 実機での動作確認（Tailscale）
+
+実機から Mac 上のローカル API サーバーに接続するには [Tailscale](https://tailscale.com/) を使う。
+同じ Tailnet に Mac と端末を参加させれば、Wi-Fi が別でも（モバイル回線でも）固定の IP で Mac に到達できる。
+
+### 1. Tailscale を導入する
+
+1. Mac に Tailscale をインストールしてログインする（`brew install --cask tailscale` または App Store）
+2. 実機（iPhone / Android）に Tailscale アプリをインストールし、**Mac と同じアカウント**でログインする
+3. 両方の端末で Tailscale を **接続（Connected）** 状態にする
+
+### 2. Mac の Tailscale IP を確認する
+
+```bash
+tailscale ip -4
+# 例: 100.101.102.103
+```
+
+メニューバーの Tailscale アイコンからも確認できる。Tailscale の IP（`100.x.x.x`）はマシンごとに固定なので、一度設定すれば変える必要はない。
+
+### 3. 接続先を設定する
+
+`config/dev.json` の `API_BASE_URL` に Mac の Tailscale IP を記入する。
+
+```json
+{
+  "API_BASE_URL": "http://100.101.102.103:3000"
+}
+```
+
+### 4. API サーバーを起動する
+
+Mac 上で API サーバーをポート `3000` で起動する。**`localhost` / `127.0.0.1` ではなく `0.0.0.0`（全インターフェース）で待ち受ける**設定にしておくこと。
+
+疎通確認として、実機のブラウザ（Tailscale 接続中）で `http://<Mac の Tailscale IP>:3000` を開き、レスポンスが返ることを確認する。
+
+### 5. 実機で起動する
+
+実機を USB（または同一ネットワークのワイヤレスデバッグ）で Mac に接続し、デバイスを指定して起動する。
+
+```bash
+# 接続中のデバイスを確認
+fvm flutter devices
+
+# デバイスを指定して起動
+fvm flutter run -d <device-id> --dart-define-from-file=config/dev.json
+```
+
+Android Studio の場合は、デバイスを選択して実行構成 **`dev`**（`.run/dev.run.xml`）で Run / Debug する。
+
+> [!NOTE]
+> `--dart-define-from-file` を付けずに起動すると、接続先が `http://localhost:3000`（PC 上での実行向けフォールバック）になり、実機からは接続できない。
 
 ## ディレクトリ構成
 
@@ -167,9 +221,12 @@ fvm dart run build_runner build --delete-conflicting-outputs
 
 **実機から API に接続できない**
 
-- `config/dev.json` の IP が端末から到達可能か確認する（同一ネットワーク / Tailscale）
+- Mac と実機の両方で Tailscale が接続状態になっているか確認する
+- `config/dev.json` の IP が Mac の Tailscale IP（`tailscale ip -4`）と一致しているか確認する
 - `--dart-define-from-file=config/dev.json` を付けて起動しているか確認する
-- API サーバーがポート `3000` で起動しているか確認する
+- API サーバーがポート `3000` で、`0.0.0.0` で待ち受けているか確認する
+- macOS のファイアウォールで API サーバーへの受信接続がブロックされていないか確認する
+- 実機のブラウザで `http://<Mac の Tailscale IP>:3000` が開けるか確認し、アプリ側の問題かネットワーク側の問題かを切り分ける
 
 **Flutter のバージョン差異によるエラーが出る**
 
