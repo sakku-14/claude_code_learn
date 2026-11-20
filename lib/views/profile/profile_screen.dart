@@ -3,7 +3,6 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import 'package:claude_code_learn/controllers/auth_controller.dart';
 import 'package:claude_code_learn/core/network/api_error_message.dart';
-import 'package:claude_code_learn/core/router/app_router.dart';
 import 'package:claude_code_learn/models/user.dart';
 
 class ProfileScreen extends HookConsumerWidget {
@@ -13,12 +12,9 @@ class ProfileScreen extends HookConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final authAsync = ref.watch(authControllerProvider);
 
-    // ログアウト・退会の結果（未ログインへ遷移）を監視。
+    // ログアウト・退会後のログイン画面への遷移は GoRouter の redirect が行う。
     ref.listen<AsyncValue<User?>>(authControllerProvider, (prev, next) {
       next.whenOrNull(
-        data: (user) {
-          if (user == null) const LoginRoute().go(context);
-        },
         error: (e, _) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(content: Text(apiErrorMessage(e))),

@@ -23,10 +23,13 @@ class AuthRepository {
   Future<void> deleteAccount() => _service.deleteAccount();
 
   /// 保存済みトークンがあれば `GET /users/me` でセッションを復元する。
-  /// トークンが無い、または取得に失敗した場合は未ログイン扱い（null）。
+  /// アクセストークンが期限切れ・未保存でも、リフレッシュトークンがあれば
+  /// 401 → refresh → 再送で復元できるため、どちらかがあれば試みる。
+  /// どちらも無い場合は未ログイン扱い（null）。
   Future<User?> restoreSession() async {
-    final token = await _tokenStorage.read();
-    if (token == null) return null;
+    final accessToken = await _tokenStorage.readAccessToken();
+    final refreshToken = await _tokenStorage.readRefreshToken();
+    if (accessToken == null && refreshToken == null) return null;
     return _service.getMe();
   }
 
