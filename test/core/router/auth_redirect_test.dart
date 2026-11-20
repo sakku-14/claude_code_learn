@@ -36,4 +36,23 @@ void main() {
       expect(authRedirect('/login', error), isNull);
     });
   });
+
+  group('isLoggedOut', () {
+    test('AsyncData(null) のときだけ true（refresh のきっかけはこの値の変化だけ）', () {
+      expect(isLoggedOut(loggedOut), isTrue);
+      expect(isLoggedOut(loggedIn), isFalse);
+      expect(isLoggedOut(loading), isFalse);
+      expect(
+        isLoggedOut(AsyncError<User?>(Exception('x'), StackTrace.empty)),
+        isFalse,
+      );
+    });
+
+    test('名前だけが変わったユーザー同士では判定が変わらない（refresh されない）', () {
+      const renamed = AsyncData<User?>(
+        User(id: 1, name: '新しい名前', email: 'taro@example.com'),
+      );
+      expect(isLoggedOut(loggedIn), isLoggedOut(renamed));
+    });
+  });
 }

@@ -160,13 +160,17 @@ class ProfileEditRoute extends GoRouteData with $ProfileEditRoute {
 /// 未ログインでも表示できるルート。スプラッシュは自身で遷移先を決めるため対象外にする。
 const _publicLocations = {'/splash', '/login', '/signup'};
 
+/// 未ログインが確定している（`AsyncData(null)`）かどうか。
+/// [authRedirect] の判定はこの値だけで決まる。
+bool isLoggedOut(AsyncValue<User?> auth) =>
+    auth is AsyncData<User?> && auth.value == null;
+
 /// 認証状態に応じたリダイレクト先を返す。リダイレクト不要なら null。
 ///
 /// 未ログイン（`AsyncData(null)`）で認証必須ルートにいれば `/login` へ戻す。
 /// ローディング中・エラー中は判定しない（各画面の処理に任せる）。
 String? authRedirect(String location, AsyncValue<User?> auth) {
-  final loggedOut = auth is AsyncData<User?> && auth.value == null;
-  if (loggedOut && !_publicLocations.contains(location)) {
+  if (isLoggedOut(auth) && !_publicLocations.contains(location)) {
     return const LoginRoute().location;
   }
   return null;
@@ -174,19 +178,24 @@ String? authRedirect(String location, AsyncValue<User?> auth) {
 
 @Riverpod(keepAlive: true)
 GoRouter appRouter(Ref ref) {
-  final authState = ValueNotifier<AsyncValue<User?>>(const AsyncLoading());
+  // redirect の判定（未ログインかどうか）が変わったときだけ GoRouter を refresh する。
+  // ユーザー情報の更新（名前変更など）でも refresh すると、push した画面の pop と
+  // refresh が競合し、pop が打ち消されて画面が戻らなくなるため。
+  final loggedOut = ValueNotifier<bool>(false);
   ref.listen<AsyncValue<User?>>(
     authControllerProvider,
-    (_, next) => authState.value = next,
+    (_, next) => loggedOut.value = isLoggedOut(next),
     fireImmediately: true,
   );
-  ref.onDispose(authState.dispose);
+  ref.onDispose(loggedOut.dispose);
 
   return GoRouter(
     initialLocation: '/splash',
-    refreshListenable: authState,
-    redirect: (context, state) =>
-        authRedirect(state.matchedLocation, authState.value),
+    refreshListenable: loggedOut,
+    redirect: (context, state) => authRedirect(
+      state.matchedLocation,
+      ref.read(authControllerProvider),
+    ),
     routes: [
       $splashRoute,
       $loginRoute,
